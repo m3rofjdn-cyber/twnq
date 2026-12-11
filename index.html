@@ -1,0 +1,1217 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>وطن نحميه بقيمنا - مدرسة الحديبية المتوسطة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500;600&family=Tajawal:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
+    <style>
+      :root {
+        --font-display: 'Cairo', system-ui, sans-serif;
+        --font-body: 'Tajawal', system-ui, sans-serif;
+        --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+      }
+      body {
+        font-family: var(--font-body);
+        background-color: #f8fafc;
+        color: #0f172a;
+      }
+      h1, h2, h3, .font-display {
+        font-family: var(--font-display);
+      }
+      .font-mono-num {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+      }
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
+      @media print {
+        html, body {
+          margin: 0 !important;
+          padding: 0 !important;
+          background: #ffffff !important;
+          -webkit-print-color-adjust: exact !important;
+          print-color-adjust: exact !important;
+        }
+        .no-print {
+          display: none !important;
+        }
+        .print-only-root {
+          display: block !important;
+          padding: 0 !important;
+          margin: 0 !important;
+        }
+        .pdf-a4-page {
+          width: 210mm !important;
+          height: 297mm !important;
+          margin: 0 !important;
+          padding: 0 !important;
+          box-shadow: none !important;
+          border: none !important;
+          border-radius: 0 !important;
+          page-break-after: always;
+          break-after: page;
+          overflow: hidden !important;
+        }
+        .pdf-a4-page:last-child {
+          page-break-after: auto;
+          break-after: auto;
+        }
+      }
+    </style>
+  </head>
+  <body class="min-h-screen antialiased">
+    <!-- Top Header -->
+    <header class="no-print sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-6 px-4 py-3.5 sm:px-6">
+        <!-- Top-Right Admin Button -->
+        <button
+          id="adminNavBtn"
+          type="button"
+          class="inline-flex items-center gap-2 rounded-lg bg-[#0D7377] px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-[#0B6164] whitespace-nowrap shrink-0"
+        >
+          <span>رسائل تثقيفية</span>
+        </button>
+
+        <a
+          id="brandLink"
+          href="/"
+          class="font-display text-base font-bold text-slate-900 whitespace-nowrap shrink-0 sm:text-lg"
+        >
+          مدرسة الحديبية المتوسطة
+        </a>
+
+        <button
+          id="parentNavBtn"
+          type="button"
+          class="text-sm font-semibold text-[#0D7377] underline underline-offset-8 transition-colors hover:text-slate-900 whitespace-nowrap shrink-0"
+        >
+          بوابة أولياء الأمور
+        </button>
+      </div>
+    </header>
+
+    <!-- Parent View ("وطن نحميه بقيمنا") -->
+    <main id="parentView" class="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 lg:py-12">
+      <div class="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12">
+        <section class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 lg:col-span-5">
+          <div>
+            <p class="text-xs font-semibold text-[#0D7377]">
+              مبادرة اعتزاز · التوجيه الطلابي · مدرسة الحديبية المتوسطة
+            </p>
+            <h1 class="mt-2.5 font-display text-2xl font-bold leading-snug text-slate-900 sm:text-3xl">
+              وطن نحميه بقيمنا
+            </h1>
+            <p class="mt-3 text-sm leading-relaxed text-slate-600">
+              تدعو مدرسة الحديبية المتوسطة أولياء الأمور الكرام للمشاركة بعبارة
+              تثقيفية ووطنية موجزة لا تتعدى
+              <span class="font-mono-num font-semibold text-slate-900">30</span>
+              حرفاً، ترسّخ قيم الانتماء والاعتزاز بالوطن وحماته البواسل.
+            </p>
+          </div>
+          <div class="mt-6">
+            <div class="overflow-hidden rounded-xl border border-slate-200 bg-[#0F4C4C]">
+              <img
+                src="/assets/campaign.jpg"
+                alt="وطن نحميه بقيمنا - يا مال العز نرددها وجنودنا تجسدها"
+                class="aspect-[4/3] w-full object-cover"
+              />
+            </div>
+            <div class="mt-3 flex items-center justify-between text-xs text-slate-500">
+              <span>وزارة التعليم</span>
+              <span>·</span>
+              <span>اعتزاز</span>
+              <span>·</span>
+              <span>الإدارة العامة للتعليم بجدة</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 lg:col-span-7">
+          <form id="parentForm" class="flex h-full flex-col justify-between space-y-6">
+            <div>
+              <h2 class="font-display text-xl font-bold text-slate-900">
+                رسالة ولي الأمر — وطن نحميه بقيمنا
+              </h2>
+              <p class="mt-1 text-sm text-slate-500">
+                أدخل اسم ولي الأمر والعبارة التثقيفية بحد أقصى 30 حرفاً.
+              </p>
+
+              <div class="mt-6 space-y-5">
+                <div>
+                  <label for="parentNameInput" class="mb-1.5 block text-sm font-semibold text-slate-800">
+                    اسم ولي الأمر
+                  </label>
+                  <input
+                    id="parentNameInput"
+                    type="text"
+                    required
+                    maxlength="40"
+                    placeholder="مثال: عبدالله محمد الغامدي"
+                    class="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#0D7377] focus:ring-2 focus:ring-[#0D7377]/20 focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <div class="mb-1.5 flex items-center justify-between">
+                    <label for="messageInput" class="block text-sm font-semibold text-slate-800">
+                      العبارة التثقيفية
+                    </label>
+                    <span id="charCounter" class="font-mono-num text-xs font-semibold text-slate-500">
+                      0 / 30 حرف
+                    </span>
+                  </div>
+                  <textarea
+                    id="messageInput"
+                    rows="3"
+                    required
+                    placeholder="مثال: وطننا عزّ وفخر نحميه بقيمنا"
+                    class="w-full resize-none rounded-lg border border-slate-300 bg-white px-4 py-3 text-base font-medium text-slate-900 placeholder:text-slate-400 focus:border-[#0D7377] focus:ring-2 focus:ring-[#0D7377]/20 focus:outline-none"
+                  ></textarea>
+                  <div class="mt-1.5 flex items-center justify-between text-xs text-slate-500">
+                    <span>الحد الأقصى المسموح به هو 30 حرفاً</span>
+                    <span>المتبقي: <span id="remainingCounter" class="font-mono-num font-semibold">30</span></span>
+                  </div>
+                </div>
+              </div>
+
+              <div id="formError" class="mt-4 hidden rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700"></div>
+            </div>
+
+            <div class="border-t border-slate-100 pt-5">
+              <button
+                id="submitBtn"
+                type="submit"
+                class="inline-flex w-full items-center justify-center rounded-lg bg-[#0D7377] px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-[#0B6164] disabled:opacity-60"
+              >
+                إرسال الرسالة التثقيفية
+              </button>
+            </div>
+          </form>
+
+          <div id="submitSuccess" class="hidden flex-col items-center justify-center py-8 text-center">
+            <div class="flex h-14 w-14 items-center justify-center rounded-full bg-emerald-50 text-emerald-600 text-2xl font-bold">
+              ✓
+            </div>
+            <h2 class="mt-5 font-display text-xl font-bold text-slate-900">
+              تم استلام رسالتكم الوطنية بنجاح
+            </h2>
+            <p class="mt-2 max-w-md text-sm leading-relaxed text-slate-600">
+              شكراً لمشاركتكم في مبادرة «وطن نحميه بقيمنا». ستصل رسالتكم إلى
+              إدارة المدرسة لاعتمادها وإدراجها في لوحة الرسائل التثقيفية.
+            </p>
+            <div class="mt-6 w-full max-w-md rounded-xl border border-slate-200 bg-slate-50 p-4 text-center">
+              <p id="successMsgPreview" class="font-display text-base font-bold text-slate-900"></p>
+              <p id="successNamePreview" class="mt-1.5 text-xs font-medium text-slate-600"></p>
+            </div>
+            <button
+              id="sendAnotherBtn"
+              type="button"
+              class="mt-7 inline-flex items-center justify-center rounded-lg bg-[#0D7377] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#0B6164]"
+            >
+              إرسال رسالة جديدة
+            </button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Admin Dashboard View -->
+    <main id="adminView" class="hidden mx-auto w-full max-w-6xl px-4 py-8 sm:px-6">
+      <div class="no-print mb-8 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-6">
+          <div>
+            <p class="text-xs font-semibold text-[#0D7377]">
+              مبادرة وطن نحميه بقيمنا · التوجيه الطلابي · مدرسة الحديبية المتوسطة
+            </p>
+            <h1 class="mt-1 font-display text-2xl font-bold text-slate-900">
+              إدارة الرسائل التثقيفية والطباعة
+            </h1>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <button
+              id="refreshAdminBtn"
+              type="button"
+              class="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+            >
+              تحديث
+            </button>
+            <button
+              id="logoutAdminBtn"
+              type="button"
+              class="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+            >
+              قفل الإدارة
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <div class="rounded-xl border border-slate-200 bg-white p-4">
+            <p class="text-xs font-medium text-slate-500">طلبات بانتظار المراجعة</p>
+            <p id="pendingCount" class="font-mono-num mt-1.5 text-2xl font-bold text-slate-900">0</p>
+          </div>
+          <div class="rounded-xl border border-slate-200 bg-white p-4">
+            <p class="text-xs font-medium text-slate-500">الرسائل المقبولة في الأوراق</p>
+            <p id="acceptedCount" class="font-mono-num mt-1.5 text-2xl font-bold text-[#0D7377]">0</p>
+          </div>
+          <div class="rounded-xl border border-slate-200 bg-white p-4">
+            <p class="text-xs font-medium text-slate-500">عدد أوراق PDF (كل 25 رسالة ورقة)</p>
+            <p id="pagesCount" class="font-mono-num mt-1.5 text-2xl font-bold text-slate-900">0</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-1 rounded-lg bg-slate-100 p-1">
+            <button
+              id="tabRequestsBtn"
+              type="button"
+              class="rounded-md bg-white px-4 py-2 text-sm font-semibold text-slate-900 shadow-sm"
+            >
+              طلبات الرسائل
+            </button>
+            <button
+              id="tabPdfBtn"
+              type="button"
+              class="rounded-md px-4 py-2 text-sm font-semibold text-slate-600 hover:text-slate-900"
+            >
+              ورقة PDF والأشكال
+            </button>
+          </div>
+
+          <div id="pdfActionsBar" class="hidden flex-wrap items-center gap-2.5">
+            <button
+              id="downloadPdfBtn"
+              type="button"
+              class="rounded-lg bg-[#0D7377] px-4 py-2 text-sm font-bold text-white hover:bg-[#0B6164] disabled:opacity-60"
+            >
+              تحميل PDF الكل
+            </button>
+            <button
+              id="printAllBtn"
+              type="button"
+              class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50"
+            >
+              طباعة الكل
+            </button>
+            <button
+              id="clearAcceptedBtn"
+              type="button"
+              class="rounded-lg border border-red-200 bg-white px-3 py-2 text-xs font-semibold text-red-600 hover:bg-red-50"
+            >
+              مسح المقبول
+            </button>
+            <div id="confirmClearBox" class="hidden items-center gap-1.5 rounded-lg border border-red-200 bg-red-50 px-2.5 py-1.5">
+              <span class="text-xs font-semibold text-red-700">تأكيد المسح؟</span>
+              <button id="confirmClearYesBtn" type="button" class="rounded bg-red-600 px-2 py-0.5 text-xs font-bold text-white">نعم</button>
+              <button id="confirmClearNoBtn" type="button" class="rounded bg-white px-2 py-0.5 text-xs font-semibold text-slate-700">إلغاء</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="adminError" class="hidden rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700"></div>
+      </div>
+
+      <section id="requestsPanel" class="no-print"></section>
+      <section id="pdfPanel" class="hidden print-only-root"></section>
+    </main>
+
+    <!-- Passcode Modal -->
+    <div
+      id="passcodeModal"
+      class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4"
+      role="dialog"
+      aria-modal="true"
+    >
+      <div class="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-xl">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+          <h2 id="passcodeTitle" class="font-display text-lg font-bold text-slate-900">
+            الدخول إلى صفحة الإدارة
+          </h2>
+          <button
+            id="closePasscodeModalBtn"
+            type="button"
+            class="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+          >
+            ✕
+          </button>
+        </div>
+
+        <form id="passcodeForm" class="mt-5 space-y-4">
+          <p id="passcodeHint" class="text-sm leading-relaxed text-slate-600">
+            أدخل رمز الإدارة لمراجعة طلبات الرسائل التثقيفية وطباعة أوراق PDF.
+          </p>
+          <div>
+            <label for="passcodeInput" class="mb-1.5 block text-sm font-semibold text-slate-800">
+              رمز الإدارة
+            </label>
+            <input
+              id="passcodeInput"
+              type="password"
+              inputmode="numeric"
+              required
+              placeholder="أدخل الرمز هنا"
+              class="font-mono-num w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-base tracking-widest text-slate-900 focus:border-[#0D7377] focus:ring-2 focus:ring-[#0D7377]/20 focus:outline-none"
+            />
+          </div>
+          <div id="passcodeError" class="hidden rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm font-medium text-red-700"></div>
+          <div class="flex items-center justify-end gap-3 pt-2">
+            <button
+              id="cancelPasscodeBtn"
+              type="button"
+              class="rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+            >
+              إلغاء
+            </button>
+            <button
+              id="submitPasscodeBtn"
+              type="submit"
+              class="rounded-lg bg-[#0D7377] px-5 py-2 text-sm font-bold text-white hover:bg-[#0B6164]"
+            >
+              دخول
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      (() => {
+        const PALETTE = [
+          {stroke: '#0E7490', fill: '#F0FDFA', accent: '#155E75'},
+          {stroke: '#059669', fill: '#ECFDF5', accent: '#065F46'},
+          {stroke: '#1E3A5F', fill: '#F1F5F9', accent: '#0F172A'},
+          {stroke: '#0284C7', fill: '#F0F9FF', accent: '#075985'},
+          {stroke: '#B45309', fill: '#FFFBEB', accent: '#78350F'},
+        ];
+
+        function buildPolygonPath(points) {
+          return (
+            points
+              .map(([x, y], idx) => `${idx === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${y.toFixed(1)}`)
+              .join(' ') + ' Z'
+          );
+        }
+
+        function buildStarPath(cx, cy, count, oRx, oRy, iRx, iRy) {
+          const pts = [];
+          for (let i = 0; i < count * 2; i++) {
+            const angle = -Math.PI / 2 + (i * Math.PI) / count;
+            const rx = i % 2 === 0 ? oRx : iRx;
+            const ry = i % 2 === 0 ? oRy : iRy;
+            pts.push([cx + rx * Math.cos(angle), cy + ry * Math.sin(angle)]);
+          }
+          return buildPolygonPath(pts);
+        }
+
+        function buildScallopedPath(cx, cy, lobes, baseR, bump) {
+          const steps = lobes * 12;
+          const pts = [];
+          for (let i = 0; i < steps; i++) {
+            const t = (i / steps) * Math.PI * 2;
+            const r = baseR + bump * Math.abs(Math.sin((lobes * t) / 2));
+            pts.push([cx + r * Math.cos(t), cy + r * 1.1 * Math.sin(t)]);
+          }
+          return buildPolygonPath(pts);
+        }
+
+        function buildQuatrefoilPath(cx, cy) {
+          const steps = 160;
+          const pts = [];
+          for (let i = 0; i < steps; i++) {
+            const t = (i / steps) * Math.PI * 2;
+            const r = 74 + 18 * Math.cos(4 * t);
+            pts.push([cx + r * Math.cos(t), cy + r * 1.12 * Math.sin(t)]);
+          }
+          return buildPolygonPath(pts);
+        }
+
+        function buildRegularPolygon(cx, cy, sides, rx, ry) {
+          const pts = [];
+          for (let i = 0; i < sides; i++) {
+            const angle = -Math.PI / 2 + (i * Math.PI * 2) / sides;
+            pts.push([cx + rx * Math.cos(angle), cy + ry * Math.sin(angle)]);
+          }
+          return buildPolygonPath(pts);
+        }
+
+        const SHAPES_25 = [
+          {id: 'rounded_square', nameAr: 'مربع مستدير', path: 'M 26 22 H 174 Q 190 22 190 38 V 202 Q 190 218 174 218 H 26 Q 10 218 10 202 V 38 Q 10 22 26 22 Z', textBox: {x: 22, y: 40, w: 156, h: 160}, tier: 'large', ...PALETTE[0]},
+          {id: 'star_5', nameAr: 'نجمة خماسية', path: buildStarPath(100, 126, 5, 95, 100, 62, 66), textBox: {x: 46, y: 80, w: 108, h: 96}, tier: 'compact', ...PALETTE[4]},
+          {id: 'circle', nameAr: 'دائرة', path: 'M 100 22 A 88 98 0 1 1 99.9 22 Z', textBox: {x: 28, y: 50, w: 144, h: 140}, tier: 'medium', ...PALETTE[1]},
+          {id: 'triangle', nameAr: 'مثلث', path: 'M 100 20 Q 112 20 120 34 L 188 194 Q 194 214 174 214 H 26 Q 6 214 12 194 L 80 34 Q 88 20 100 20 Z', textBox: {x: 42, y: 100, w: 116, h: 102}, tier: 'compact', ...PALETTE[2]},
+          {id: 'hexagon', nameAr: 'سداسي', path: buildRegularPolygon(100, 120, 6, 90, 102), textBox: {x: 28, y: 62, w: 144, h: 116}, tier: 'large', ...PALETTE[3]},
+          {id: 'diamond', nameAr: 'معين', path: 'M 100 18 L 190 120 L 100 222 L 10 120 Z', textBox: {x: 46, y: 74, w: 108, h: 92}, tier: 'compact', ...PALETTE[0]},
+          {id: 'octagon', nameAr: 'ثماني', path: 'M 54 20 H 146 L 188 64 V 176 L 146 220 H 54 L 12 176 V 64 Z', textBox: {x: 24, y: 50, w: 152, h: 140}, tier: 'large', ...PALETTE[1]},
+          {id: 'shield', nameAr: 'درع', path: 'M 18 30 Q 100 16 182 30 V 126 Q 182 188 100 222 Q 18 188 18 126 Z', textBox: {x: 30, y: 48, w: 140, h: 128}, tier: 'large', ...PALETTE[2]},
+          {id: 'mihrab_arch', nameAr: 'قوس', path: 'M 16 216 V 96 Q 16 22 100 22 Q 184 22 184 96 V 216 Z', textBox: {x: 26, y: 62, w: 148, h: 138}, tier: 'large', ...PALETTE[4]},
+          {id: 'pentagon', nameAr: 'خماسي', path: buildRegularPolygon(100, 124, 5, 92, 102), textBox: {x: 36, y: 74, w: 128, h: 118}, tier: 'medium', ...PALETTE[3]},
+          {id: 'cloud', nameAr: 'سحابة', path: 'M 52 198 H 152 A 36 36 0 0 0 180 132 A 40 40 0 0 0 134 54 A 46 46 0 0 0 48 68 A 40 40 0 0 0 22 138 A 36 36 0 0 0 52 198 Z', textBox: {x: 30, y: 72, w: 140, h: 112}, tier: 'large', ...PALETTE[3]},
+          {id: 'ticket', nameAr: 'بطاقة مقصوصة', path: 'M 36 22 H 164 A 18 18 0 0 0 182 40 V 200 A 18 18 0 0 0 164 218 H 36 A 18 18 0 0 0 18 200 V 40 A 18 18 0 0 0 36 22 Z', textBox: {x: 26, y: 42, w: 148, h: 156}, tier: 'large', ...PALETTE[0]},
+          {id: 'oval', nameAr: 'بيضاوي', path: 'M 100 18 A 84 102 0 1 1 99.9 18 Z', textBox: {x: 30, y: 50, w: 140, h: 140}, tier: 'large', ...PALETTE[2]},
+          {id: 'khatam_8', nameAr: 'نجمة ثمانية', path: buildStarPath(100, 120, 8, 92, 102, 72, 80), textBox: {x: 36, y: 56, w: 128, h: 128}, tier: 'medium', ...PALETTE[1]},
+          {id: 'scalloped_seal', nameAr: 'ختم مزخرف', path: buildScallopedPath(100, 120, 12, 76, 16), textBox: {x: 32, y: 54, w: 136, h: 132}, tier: 'large', ...PALETTE[4]},
+          {id: 'heart', nameAr: 'قلب', path: 'M 100 214 C 42 174 12 132 12 82 C 12 46 40 24 70 24 C 86 24 96 34 100 44 C 104 34 114 24 130 24 C 160 24 188 46 188 82 C 188 132 158 174 100 214 Z', textBox: {x: 36, y: 58, w: 128, h: 106}, tier: 'compact', ...PALETTE[0]},
+          {id: 'scroll', nameAr: 'رقعة متموجة', path: 'M 22 34 Q 100 16 178 34 L 184 202 Q 100 220 16 202 Z', textBox: {x: 28, y: 46, w: 144, h: 144}, tier: 'large', ...PALETTE[2]},
+          {id: 'leaf', nameAr: 'ورقة شجر', path: 'M 100 18 C 166 44 188 106 182 156 C 176 196 140 220 100 220 C 60 220 24 196 18 156 C 12 106 34 44 100 18 Z', textBox: {x: 32, y: 66, w: 136, h: 124}, tier: 'medium', ...PALETTE[1]},
+          {id: 'trapezoid', nameAr: 'شبه منحرف', path: 'M 34 26 H 166 L 190 212 H 10 Z', textBox: {x: 36, y: 48, w: 128, h: 144}, tier: 'medium', ...PALETTE[4]},
+          {id: 'sunburst', nameAr: 'شمس مشرقة', path: buildStarPath(100, 120, 16, 92, 102, 78, 86), textBox: {x: 34, y: 56, w: 132, h: 128}, tier: 'medium', ...PALETTE[4]},
+          {id: 'capsule', nameAr: 'إطار كبسولة', path: 'M 90 18 H 110 A 78 78 0 0 1 188 96 V 144 A 78 78 0 0 1 110 222 H 90 A 78 78 0 0 1 12 144 V 96 A 78 78 0 0 1 90 18 Z', textBox: {x: 26, y: 48, w: 148, h: 144}, tier: 'large', ...PALETTE[3]},
+          {id: 'lantern', nameAr: 'فانوس هندسي', path: 'M 100 18 L 170 58 L 186 120 L 170 182 L 100 222 L 30 182 L 14 120 L 30 58 Z', textBox: {x: 34, y: 60, w: 132, h: 120}, tier: 'medium', ...PALETTE[0]},
+          {id: 'quatrefoil', nameAr: 'زهرة رباعية', path: buildQuatrefoilPath(100, 120), textBox: {x: 36, y: 58, w: 128, h: 124}, tier: 'medium', ...PALETTE[1]},
+          {id: 'pennant', nameAr: 'راية شرف', path: 'M 18 24 H 182 V 186 L 100 222 L 18 186 Z', textBox: {x: 26, y: 40, w: 148, h: 138}, tier: 'large', ...PALETTE[2]},
+          {id: 'cushion', nameAr: 'وسادة ناعمة', path: 'M 100 20 C 166 20 188 42 188 120 C 188 198 166 220 100 220 C 34 220 12 198 12 120 C 12 42 34 20 100 20 Z', textBox: {x: 26, y: 44, w: 148, h: 152}, tier: 'large', ...PALETTE[3]},
+        ];
+
+        function assignShapesForPage(pageMessages, pageIndex) {
+          const offset = (pageIndex * 3) % SHAPES_25.length;
+          const pool = [...SHAPES_25.slice(offset), ...SHAPES_25.slice(0, offset)];
+          const large = pool.filter((s) => s.tier === 'large');
+          const medium = pool.filter((s) => s.tier === 'medium');
+          const compact = pool.filter((s) => s.tier === 'compact');
+
+          const indexed = pageMessages.map((msg, idx) => ({
+            msg,
+            idx,
+            weight: Array.from(msg.message).length + Array.from(msg.parentName).length * 0.35,
+          }));
+          indexed.sort((a, b) => b.weight - a.weight);
+
+          const chosen = new Array(pageMessages.length);
+          for (const item of indexed) {
+            const len = Array.from(item.msg.message).length;
+            let picked;
+            if (len >= 20) picked = large.shift() || medium.shift() || compact.shift();
+            else if (len >= 12) picked = medium.shift() || large.shift() || compact.shift();
+            else picked = compact.shift() || medium.shift() || large.shift();
+            chosen[item.idx] = picked;
+          }
+
+          return pageMessages.map((message, slotIndex) => ({
+            message,
+            shape: chosen[slotIndex] || SHAPES_25[slotIndex % SHAPES_25.length],
+          }));
+        }
+
+        function chunkBy25(items) {
+          const pages = [];
+          for (let i = 0; i < items.length; i += 25) pages.push(items.slice(i, i + 25));
+          return pages;
+        }
+
+        function getTypography(msg, parentName, box) {
+          const len = Array.from(msg).length;
+          const wf = Math.min(1.06, Math.max(0.76, box.w / 145));
+          let base = 15;
+          if (len <= 10) base = 18;
+          else if (len <= 18) base = 15.5;
+          else if (len <= 24) base = 13.8;
+          else base = 12.6;
+          const pBase = Array.from(parentName).length > 22 ? 9.5 : 10.8;
+          return {
+            messageFontSize: Number((base * wf).toFixed(1)),
+            parentFontSize: Number((pBase * wf).toFixed(1)),
+            lineHeight: 1.32,
+          };
+        }
+
+        let adminToken = null;
+        let currentTab = 'requests';
+        let passcodeConfigured = true;
+        let pendingList = [];
+        let acceptedList = [];
+
+        const parentView = document.getElementById('parentView');
+        const adminView = document.getElementById('adminView');
+        const adminNavBtn = document.getElementById('adminNavBtn');
+        const parentNavBtn = document.getElementById('parentNavBtn');
+        const brandLink = document.getElementById('brandLink');
+
+        const parentForm = document.getElementById('parentForm');
+        const parentNameInput = document.getElementById('parentNameInput');
+        const messageInput = document.getElementById('messageInput');
+        const charCounter = document.getElementById('charCounter');
+        const remainingCounter = document.getElementById('remainingCounter');
+        const formError = document.getElementById('formError');
+        const submitBtn = document.getElementById('submitBtn');
+        const submitSuccess = document.getElementById('submitSuccess');
+        const successMsgPreview = document.getElementById('successMsgPreview');
+        const successNamePreview = document.getElementById('successNamePreview');
+        const sendAnotherBtn = document.getElementById('sendAnotherBtn');
+
+        const passcodeModal = document.getElementById('passcodeModal');
+        const passcodeTitle = document.getElementById('passcodeTitle');
+        const passcodeHint = document.getElementById('passcodeHint');
+        const passcodeForm = document.getElementById('passcodeForm');
+        const passcodeInput = document.getElementById('passcodeInput');
+        const passcodeError = document.getElementById('passcodeError');
+        const submitPasscodeBtn = document.getElementById('submitPasscodeBtn');
+        const closePasscodeModalBtn = document.getElementById('closePasscodeModalBtn');
+        const cancelPasscodeBtn = document.getElementById('cancelPasscodeBtn');
+
+        const pendingCountEl = document.getElementById('pendingCount');
+        const acceptedCountEl = document.getElementById('acceptedCount');
+        const pagesCountEl = document.getElementById('pagesCount');
+        const tabRequestsBtn = document.getElementById('tabRequestsBtn');
+        const tabPdfBtn = document.getElementById('tabPdfBtn');
+        const requestsPanel = document.getElementById('requestsPanel');
+        const pdfPanel = document.getElementById('pdfPanel');
+        const pdfActionsBar = document.getElementById('pdfActionsBar');
+        const downloadPdfBtn = document.getElementById('downloadPdfBtn');
+        const printAllBtn = document.getElementById('printAllBtn');
+        const clearAcceptedBtn = document.getElementById('clearAcceptedBtn');
+        const confirmClearBox = document.getElementById('confirmClearBox');
+        const confirmClearYesBtn = document.getElementById('confirmClearYesBtn');
+        const confirmClearNoBtn = document.getElementById('confirmClearNoBtn');
+        const refreshAdminBtn = document.getElementById('refreshAdminBtn');
+        const logoutAdminBtn = document.getElementById('logoutAdminBtn');
+        const adminError = document.getElementById('adminError');
+
+        function showView(view) {
+          if (view === 'admin' && adminToken) {
+            parentView.classList.add('hidden');
+            adminView.classList.remove('hidden');
+            adminNavBtn.classList.replace('bg-[#0D7377]', 'bg-[#1E3A5F]');
+            parentNavBtn.classList.remove('text-[#0D7377]', 'underline');
+          } else {
+            adminView.classList.add('hidden');
+            parentView.classList.remove('hidden');
+            adminNavBtn.classList.replace('bg-[#1E3A5F]', 'bg-[#0D7377]');
+            parentNavBtn.classList.add('text-[#0D7377]', 'underline');
+          }
+        }
+
+        function setTab(tab) {
+          currentTab = tab;
+          if (tab === 'requests') {
+            tabRequestsBtn.className = 'rounded-md bg-white px-4 py-2 text-sm font-semibold text-slate-900 shadow-sm';
+            tabPdfBtn.className = 'rounded-md px-4 py-2 text-sm font-semibold text-slate-600 hover:text-slate-900';
+            requestsPanel.classList.remove('hidden');
+            pdfPanel.classList.add('hidden');
+          } else {
+            tabPdfBtn.className = 'rounded-md bg-white px-4 py-2 text-sm font-semibold text-slate-900 shadow-sm';
+            tabRequestsBtn.className = 'rounded-md px-4 py-2 text-sm font-semibold text-slate-600 hover:text-slate-900';
+            requestsPanel.classList.add('hidden');
+            pdfPanel.classList.remove('hidden');
+          }
+        }
+
+        messageInput.addEventListener('input', () => {
+          const chars = Array.from(messageInput.value);
+          if (chars.length > 30) {
+            messageInput.value = chars.slice(0, 30).join('');
+          }
+          const len = Array.from(messageInput.value).length;
+          charCounter.textContent = `${len} / 30 حرف`;
+          remainingCounter.textContent = String(30 - len);
+          charCounter.className = `font-mono-num text-xs font-semibold ${len >= 26 ? 'text-amber-700' : 'text-slate-500'}`;
+          formError.classList.add('hidden');
+        });
+
+        parentForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const parentName = parentNameInput.value.trim().replace(/\s+/g, ' ');
+          const message = messageInput.value.trim().replace(/\s+/g, ' ');
+          if (Array.from(parentName).length < 2) {
+            formError.textContent = 'يرجى كتابة اسم ولي الأمر بشكل واضح.';
+            formError.classList.remove('hidden');
+            return;
+          }
+          const len = Array.from(message).length;
+          if (len === 0 || len > 30) {
+            formError.textContent = 'العبارة التثقيفية مطلوبة ويجب ألا تتعدى 30 حرفاً.';
+            formError.classList.remove('hidden');
+            return;
+          }
+
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'جاري الإرسال...';
+          formError.classList.add('hidden');
+
+          try {
+            const res = await fetch('/api/messages', {
+              method: 'POST',
+              headers: {'Content-Type': 'application/json'},
+              body: JSON.stringify({parentName, message}),
+            });
+            const data = await res.json();
+            if (!res.ok) {
+              formError.textContent = data.error || 'تعذر إرسال الرسالة.';
+              formError.classList.remove('hidden');
+              return;
+            }
+            parentForm.classList.add('hidden');
+            submitSuccess.classList.remove('hidden');
+            submitSuccess.classList.add('flex');
+            successMsgPreview.textContent = `«${message}»`;
+            successNamePreview.textContent = `ولي الأمر: ${parentName}`;
+            parentNameInput.value = '';
+            messageInput.value = '';
+            charCounter.textContent = '0 / 30 حرف';
+            remainingCounter.textContent = '30';
+          } catch {
+            formError.textContent = 'حدث خطأ في الاتصال بالخادم.';
+            formError.classList.remove('hidden');
+          } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'إرسال الرسالة التثقيفية';
+          }
+        });
+
+        sendAnotherBtn.addEventListener('click', () => {
+          submitSuccess.classList.add('hidden');
+          submitSuccess.classList.remove('flex');
+          parentForm.classList.remove('hidden');
+        });
+
+        async function openPasscodeModal() {
+          passcodeInput.value = '';
+          passcodeError.classList.add('hidden');
+          passcodeModal.classList.remove('hidden');
+          passcodeModal.classList.add('flex');
+          try {
+            const res = await fetch('/api/admin/status');
+            const data = await res.json();
+            passcodeConfigured = Boolean(data.configured);
+            if (!passcodeConfigured) {
+              passcodeTitle.textContent = 'تفعيل رمز الإدارة لأول مرة';
+              passcodeHint.textContent = 'أدخل رمز الإدارة لاعتماده وتأمين صفحة مراجعة الرسائل التثقيفية وطباعتها.';
+              submitPasscodeBtn.textContent = 'حفظ ودخول';
+            } else {
+              passcodeTitle.textContent = 'الدخول إلى صفحة الإدارة';
+              passcodeHint.textContent = 'أدخل رمز الإدارة لمراجعة طلبات الرسائل التثقيفية وطباعة أوراق PDF.';
+              submitPasscodeBtn.textContent = 'دخول';
+            }
+          } catch {
+            passcodeConfigured = true;
+          }
+          setTimeout(() => passcodeInput.focus(), 50);
+        }
+
+        function closePasscodeModal() {
+          passcodeModal.classList.add('hidden');
+          passcodeModal.classList.remove('flex');
+        }
+
+        adminNavBtn.addEventListener('click', () => {
+          if (adminToken) {
+            showView('admin');
+            loadAdminMessages();
+          } else {
+            openPasscodeModal();
+          }
+        });
+
+        parentNavBtn.addEventListener('click', () => showView('parent'));
+        brandLink.addEventListener('click', (e) => {
+          e.preventDefault();
+          showView('parent');
+        });
+        closePasscodeModalBtn.addEventListener('click', closePasscodeModal);
+        cancelPasscodeBtn.addEventListener('click', closePasscodeModal);
+
+        passcodeForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const passcode = passcodeInput.value.trim();
+          if (!passcode) return;
+          submitPasscodeBtn.disabled = true;
+          passcodeError.classList.add('hidden');
+          try {
+            const url = passcodeConfigured ? '/api/admin/login' : '/api/admin/setup';
+            const res = await fetch(url, {
+              method: 'POST',
+              headers: {'Content-Type': 'application/json'},
+              body: JSON.stringify({passcode}),
+            });
+            const data = await res.json();
+            if (!res.ok || !data.token) {
+              passcodeError.textContent = data.error || 'تعذر التحقق من الرمز.';
+              passcodeError.classList.remove('hidden');
+              return;
+            }
+            adminToken = data.token;
+            closePasscodeModal();
+            showView('admin');
+            loadAdminMessages();
+          } catch {
+            passcodeError.textContent = 'حدث خطأ في الاتصال بالخادم.';
+            passcodeError.classList.remove('hidden');
+          } finally {
+            submitPasscodeBtn.disabled = false;
+          }
+        });
+
+        async function loadAdminMessages() {
+          if (!adminToken) return;
+          adminError.classList.add('hidden');
+          try {
+            const res = await fetch('/api/admin/messages', {
+              headers: {Authorization: `Bearer ${adminToken}`},
+            });
+            if (res.status === 401) {
+              adminToken = null;
+              showView('parent');
+              openPasscodeModal();
+              return;
+            }
+            const data = await res.json();
+            pendingList = data.pending || [];
+            acceptedList = data.accepted || [];
+            renderAdmin();
+          } catch {
+            adminError.textContent = 'تعذر جلب الرسائل من الخادم.';
+            adminError.classList.remove('hidden');
+          }
+        }
+
+        function renderAdmin() {
+          const pages = chunkBy25(acceptedList);
+          pendingCountEl.textContent = String(pendingList.length);
+          acceptedCountEl.textContent = String(acceptedList.length);
+          pagesCountEl.textContent = String(pages.length);
+
+          tabRequestsBtn.textContent = `طلبات الرسائل (${pendingList.length})`;
+          tabPdfBtn.textContent = `ورقة PDF والأشكال (${acceptedList.length})`;
+
+          if (acceptedList.length > 0) {
+            pdfActionsBar.classList.remove('hidden');
+            pdfActionsBar.classList.add('flex');
+            downloadPdfBtn.textContent = `تحميل PDF الكل (${pages.length} ${pages.length === 1 ? 'ورقة' : 'أوراق'})`;
+          } else {
+            pdfActionsBar.classList.add('hidden');
+            pdfActionsBar.classList.remove('flex');
+          }
+
+          renderRequestsPanel();
+          renderPdfPanel(pages);
+        }
+
+        function renderRequestsPanel() {
+          requestsPanel.textContent = '';
+          if (pendingList.length === 0) {
+            const empty = document.createElement('div');
+            empty.className = 'rounded-xl border border-slate-200 bg-white p-12 text-center';
+            const title = document.createElement('p');
+            title.className = 'font-display text-lg font-bold text-slate-800';
+            title.textContent = 'لا توجد طلبات رسائل تثقيفية جديدة حالياً';
+            const desc = document.createElement('p');
+            desc.className = 'mt-2 text-sm text-slate-500';
+            desc.textContent = 'أي رسالة يرسلها ولي الأمر ستظهر هنا للموافقة عليها أو رفضها.';
+            empty.append(title, desc);
+            requestsPanel.appendChild(empty);
+            return;
+          }
+
+          const grid = document.createElement('div');
+          grid.className = 'grid grid-cols-1 gap-4 md:grid-cols-2';
+
+          for (const item of pendingList) {
+            const card = document.createElement('article');
+            card.className = 'flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5';
+
+            const top = document.createElement('div');
+            const meta = document.createElement('div');
+            meta.className = 'flex items-center justify-between text-xs text-slate-500';
+            const nameSpan = document.createElement('span');
+            nameSpan.textContent = `ولي الأمر: ${item.parentName}`;
+            const lenSpan = document.createElement('span');
+            lenSpan.className = 'font-mono-num';
+            lenSpan.textContent = `${Array.from(item.message).length} حرف`;
+            meta.append(nameSpan, lenSpan);
+
+            const msgEl = document.createElement('p');
+            msgEl.className = 'mt-3 font-display text-lg font-bold text-slate-900';
+            msgEl.textContent = `«${item.message}»`;
+
+            top.append(meta, msgEl);
+
+            const actions = document.createElement('div');
+            actions.className = 'mt-5 flex items-center gap-3 border-t border-slate-100 pt-4';
+
+            const acceptBtn = document.createElement('button');
+            acceptBtn.type = 'button';
+            acceptBtn.className = 'flex-1 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-bold text-white hover:bg-emerald-700';
+            acceptBtn.textContent = 'قبول الرسالة';
+            acceptBtn.addEventListener('click', () => moderateMessage(item.id, 'accept'));
+
+            const rejectBtn = document.createElement('button');
+            rejectBtn.type = 'button';
+            rejectBtn.className = 'rounded-lg border border-red-200 bg-white px-4 py-2 text-sm font-semibold text-red-600 hover:bg-red-50';
+            rejectBtn.textContent = 'رفض';
+            rejectBtn.addEventListener('click', () => moderateMessage(item.id, 'reject'));
+
+            actions.append(acceptBtn, rejectBtn);
+            card.append(top, actions);
+            grid.appendChild(card);
+          }
+
+          requestsPanel.appendChild(grid);
+        }
+
+        function renderPdfPanel(pages) {
+          pdfPanel.textContent = '';
+          if (pages.length === 0) {
+            const empty = document.createElement('div');
+            empty.className = 'no-print rounded-xl border border-slate-200 bg-white p-12 text-center';
+            const title = document.createElement('p');
+            title.className = 'font-display text-lg font-bold text-slate-800';
+            title.textContent = 'لا توجد رسائل مقبولة في ورقة الطباعة بعد';
+            const desc = document.createElement('p');
+            desc.className = 'mt-2 text-sm text-slate-500';
+            desc.textContent = 'عند قبول الرسائل ستتوزع تلقائياً داخل 25 شكلاً هندسياً على كليشة المدرسة.';
+            empty.append(title, desc);
+            pdfPanel.appendChild(empty);
+            return;
+          }
+
+          const stack = document.createElement('div');
+          stack.className = 'flex flex-col items-center gap-8';
+          const SVG_NS = 'http://www.w3.org/2000/svg';
+
+          pages.forEach((pageMessages, pageIndex) => {
+            const wrapper = document.createElement('div');
+            wrapper.className = 'flex w-full flex-col items-center';
+
+            const pageMeta = document.createElement('div');
+            pageMeta.className = 'no-print mb-2 flex w-full max-w-[210mm] items-center justify-between text-xs text-slate-500';
+            const leftLabel = document.createElement('span');
+            leftLabel.className = 'font-semibold text-slate-700';
+            leftLabel.textContent = `الورقة رقم ${pageIndex + 1} من ${pages.length}`;
+            const rightLabel = document.createElement('span');
+            rightLabel.className = 'font-mono-num';
+            rightLabel.textContent = `${pageMessages.length} / 25 رسالة`;
+            pageMeta.append(leftLabel, rightLabel);
+
+            const sheet = document.createElement('div');
+            sheet.className = 'pdf-a4-page relative w-full max-w-[210mm] overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm';
+            sheet.style.aspectRatio = '210 / 297';
+
+            const bgImg = document.createElement('img');
+            bgImg.src = '/assets/letterhead.jpg';
+            bgImg.alt = 'كليشة مدرسة الحديبية المتوسطة';
+            bgImg.className = 'pointer-events-none absolute inset-0 h-full w-full select-none object-fill';
+            sheet.appendChild(bgImg);
+
+            const grid = document.createElement('div');
+            grid.className = 'absolute grid grid-cols-5 grid-rows-5';
+            grid.style.top = '13.2%';
+            grid.style.bottom = '3.8%';
+            grid.style.left = '4%';
+            grid.style.right = '4%';
+            grid.style.columnGap = '1.2%';
+            grid.style.rowGap = '1%';
+            grid.style.direction = 'rtl';
+
+            const assigned = assignShapesForPage(pageMessages, pageIndex);
+            for (const item of assigned) {
+              const {shape, message} = item;
+              const box = shape.textBox;
+              const typo = getTypography(message.message, message.parentName, box);
+
+              const cell = document.createElement('div');
+              cell.className = 'group relative flex h-full w-full items-center justify-center';
+
+              const svg = document.createElementNS(SVG_NS, 'svg');
+              svg.setAttribute('viewBox', '0 0 200 240');
+              svg.setAttribute('class', 'h-full w-full overflow-visible');
+
+              const pathEl = document.createElementNS(SVG_NS, 'path');
+              pathEl.setAttribute('d', shape.path);
+              pathEl.setAttribute('fill', shape.fill);
+              pathEl.setAttribute('stroke', shape.stroke);
+              pathEl.setAttribute('stroke-width', '3');
+              pathEl.setAttribute('stroke-linejoin', 'round');
+
+              const fo = document.createElementNS(SVG_NS, 'foreignObject');
+              fo.setAttribute('x', String(box.x));
+              fo.setAttribute('y', String(box.y));
+              fo.setAttribute('width', String(box.w));
+              fo.setAttribute('height', String(box.h));
+
+              const inner = document.createElement('div');
+              inner.className = 'flex h-full w-full flex-col items-center justify-center px-1 text-center';
+              inner.style.direction = 'rtl';
+
+              const pMsg = document.createElement('p');
+              pMsg.className = 'font-display font-bold text-slate-900 break-words';
+              pMsg.style.fontSize = `${typo.messageFontSize}px`;
+              pMsg.style.lineHeight = String(typo.lineHeight);
+              pMsg.textContent = message.message;
+
+              const divider = document.createElement('div');
+              divider.className = 'my-1 h-px w-1/2';
+              divider.style.backgroundColor = `${shape.stroke}45`;
+
+              const pParent = document.createElement('p');
+              pParent.className = 'font-semibold leading-tight break-words';
+              pParent.style.fontSize = `${typo.parentFontSize}px`;
+              pParent.style.color = shape.accent;
+              pParent.textContent = `ولي الأمر: ${message.parentName}`;
+
+              inner.append(pMsg, divider, pParent);
+              fo.appendChild(inner);
+              svg.append(pathEl, fo);
+              cell.appendChild(svg);
+
+              const delBtn = document.createElement('button');
+              delBtn.type = 'button';
+              delBtn.title = 'إزالة من الورقة';
+              delBtn.className = 'no-print absolute top-1 left-1 flex h-6 w-6 items-center justify-center rounded border border-red-200 bg-white text-xs font-bold text-red-600 opacity-0 transition-opacity hover:bg-red-50 group-hover:opacity-100';
+              delBtn.textContent = '✕';
+              delBtn.addEventListener('click', () => removeAcceptedMessage(message.id));
+              cell.appendChild(delBtn);
+
+              grid.appendChild(cell);
+            }
+
+            sheet.appendChild(grid);
+
+            if (pages.length > 1) {
+              const pageFooter = document.createElement('div');
+              pageFooter.className = 'pointer-events-none absolute inset-x-0 text-center text-[10px] font-semibold text-slate-600';
+              pageFooter.style.bottom = '2.4%';
+              pageFooter.textContent = `صفحة ${pageIndex + 1} من ${pages.length}`;
+              sheet.appendChild(pageFooter);
+            }
+
+            wrapper.append(pageMeta, sheet);
+            stack.appendChild(wrapper);
+          });
+
+          pdfPanel.appendChild(stack);
+        }
+
+        async function moderateMessage(id, action) {
+          try {
+            const res = await fetch(`/api/admin/messages/${id}`, {
+              method: 'PATCH',
+              headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${adminToken}`,
+              },
+              body: JSON.stringify({action}),
+            });
+            if (res.status === 401) {
+              adminToken = null;
+              showView('parent');
+              openPasscodeModal();
+              return;
+            }
+            const data = await res.json();
+            if (!res.ok) return;
+            pendingList = pendingList.filter((m) => m.id !== id);
+            if (action === 'accept' && data.message) acceptedList.push(data.message);
+            renderAdmin();
+          } catch {
+            adminError.textContent = 'تعذر تنفيذ الإجراء.';
+            adminError.classList.remove('hidden');
+          }
+        }
+
+        async function removeAcceptedMessage(id) {
+          try {
+            const res = await fetch(`/api/admin/messages/${id}`, {
+              method: 'DELETE',
+              headers: {Authorization: `Bearer ${adminToken}`},
+            });
+            if (!res.ok) return;
+            acceptedList = acceptedList.filter((m) => m.id !== id);
+            renderAdmin();
+          } catch {}
+        }
+
+        function wrapArabicText(ctx, text, maxWidth) {
+          const words = text.trim().split(/\s+/);
+          const lines = [];
+          let current = '';
+          for (const word of words) {
+            const candidate = current ? `${current} ${word}` : word;
+            if (ctx.measureText(candidate).width <= maxWidth) {
+              current = candidate;
+            } else {
+              if (current) lines.push(current);
+              current = word;
+            }
+          }
+          if (current) lines.push(current);
+          return lines;
+        }
+
+        async function exportPdf() {
+          if (acceptedList.length === 0) return;
+          if (!window.jspdf || !window.jspdf.jsPDF) {
+            setTab('pdf');
+            setTimeout(() => window.print(), 120);
+            return;
+          }
+          downloadPdfBtn.disabled = true;
+          downloadPdfBtn.textContent = 'جاري تجهيز ملف PDF...';
+          try {
+            if (document.fonts && document.fonts.ready) await document.fonts.ready;
+            const img = await new Promise((resolve, reject) => {
+              const i = new Image();
+              i.onload = () => resolve(i);
+              i.onerror = reject;
+              i.src = '/assets/letterhead.jpg';
+            });
+
+            const {jsPDF} = window.jspdf;
+            const doc = new jsPDF({orientation: 'portrait', unit: 'mm', format: 'a4', compress: true});
+            const pages = chunkBy25(acceptedList);
+            const PAGE_W = 1654;
+            const PAGE_H = 2339;
+            const canvas = document.createElement('canvas');
+            canvas.width = PAGE_W;
+            canvas.height = PAGE_H;
+            const ctx = canvas.getContext('2d');
+
+            const gridLeft = PAGE_W * 0.04;
+            const gridTop = PAGE_H * 0.132;
+            const gridW = PAGE_W * 0.92;
+            const gridH = PAGE_H * 0.83;
+            const gapX = PAGE_W * 0.012;
+            const gapY = PAGE_H * 0.01;
+            const cellW = (gridW - gapX * 4) / 5;
+            const cellH = (gridH - gapY * 4) / 5;
+
+            pages.forEach((pageMessages, pageIndex) => {
+              if (pageIndex > 0) doc.addPage('a4', 'portrait');
+              ctx.fillStyle = '#FFFFFF';
+              ctx.fillRect(0, 0, PAGE_W, PAGE_H);
+              ctx.drawImage(img, 0, 0, PAGE_W, PAGE_H);
+
+              const assigned = assignShapesForPage(pageMessages, pageIndex);
+              assigned.forEach((item, idx) => {
+                const colFromRight = idx % 5;
+                const colIdx = 4 - colFromRight;
+                const rowIdx = Math.floor(idx / 5);
+                const cellX = gridLeft + colIdx * (cellW + gapX);
+                const cellY = gridTop + rowIdx * (cellH + gapY);
+                const scale = Math.min(cellW / 200, cellH / 240);
+                const ox = cellX + (cellW - 200 * scale) / 2;
+                const oy = cellY + (cellH - 240 * scale) / 2;
+
+                ctx.save();
+                ctx.translate(ox, oy);
+                ctx.scale(scale, scale);
+
+                const p2d = new Path2D(item.shape.path);
+                ctx.fillStyle = item.shape.fill;
+                ctx.fill(p2d);
+                ctx.lineWidth = 3;
+                ctx.strokeStyle = item.shape.stroke;
+                ctx.lineJoin = 'round';
+                ctx.stroke(p2d);
+
+                const box = item.shape.textBox;
+                const typo = getTypography(item.message.message, item.message.parentName, box);
+                ctx.direction = 'rtl';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+
+                let msgFs = typo.messageFontSize;
+                let lines = [];
+                while (msgFs >= 9) {
+                  ctx.font = `700 ${msgFs}px Cairo, Tajawal, sans-serif`;
+                  lines = wrapArabicText(ctx, item.message.message, box.w - 10);
+                  if (lines.length * msgFs * typo.lineHeight <= box.h * 0.62 && lines.length <= 4) break;
+                  msgFs -= 0.8;
+                }
+
+                const step = msgFs * typo.lineHeight;
+                const msgH = lines.length * step;
+                const combinedH = msgH + typo.parentFontSize * 2.1 + 8;
+                const startY = box.y + Math.max(0, (box.h - combinedH) / 2);
+
+                ctx.fillStyle = '#0F172A';
+                ctx.font = `700 ${msgFs}px Cairo, Tajawal, sans-serif`;
+                lines.forEach((line, lIdx) => {
+                  ctx.fillText(line, box.x + box.w / 2, startY + lIdx * step + step / 2);
+                });
+
+                const divY = startY + msgH + 4;
+                ctx.beginPath();
+                ctx.moveTo(box.x + box.w * 0.25, divY);
+                ctx.lineTo(box.x + box.w * 0.75, divY);
+                ctx.lineWidth = 1.2;
+                ctx.strokeStyle = `${item.shape.stroke}45`;
+                ctx.stroke();
+
+                const parentLabel = `ولي الأمر: ${item.message.parentName}`;
+                let pFs = typo.parentFontSize;
+                while (pFs >= 7.5) {
+                  ctx.font = `600 ${pFs}px Tajawal, sans-serif`;
+                  if (ctx.measureText(parentLabel).width <= box.w - 8) break;
+                  pFs -= 0.5;
+                }
+                ctx.fillStyle = item.shape.accent;
+                ctx.fillText(parentLabel, box.x + box.w / 2, divY + pFs * 1.15, box.w - 6);
+                ctx.restore();
+              });
+
+              if (pages.length > 1) {
+                ctx.save();
+                ctx.fillStyle = '#475569';
+                ctx.font = '600 18px Tajawal, sans-serif';
+                ctx.direction = 'rtl';
+                ctx.textAlign = 'center';
+                ctx.fillText(`صفحة ${pageIndex + 1} من ${pages.length}`, PAGE_W / 2, PAGE_H * 0.972);
+                ctx.restore();
+              }
+
+              doc.addImage(canvas.toDataURL('image/jpeg', 0.94), 'JPEG', 0, 0, 210, 297, undefined, 'FAST');
+            });
+
+            doc.save('وطن-نحميه-بقيمنا-مدرسة-الحديبية.pdf');
+          } finally {
+            downloadPdfBtn.disabled = false;
+            renderAdmin();
+          }
+        }
+
+        tabRequestsBtn.addEventListener('click', () => setTab('requests'));
+        tabPdfBtn.addEventListener('click', () => setTab('pdf'));
+        downloadPdfBtn.addEventListener('click', exportPdf);
+        printAllBtn.addEventListener('click', () => {
+          setTab('pdf');
+          setTimeout(() => window.print(), 120);
+        });
+        clearAcceptedBtn.addEventListener('click', () => {
+          clearAcceptedBtn.classList.add('hidden');
+          confirmClearBox.classList.remove('hidden');
+          confirmClearBox.classList.add('flex');
+        });
+        confirmClearNoBtn.addEventListener('click', () => {
+          confirmClearBox.classList.add('hidden');
+          confirmClearBox.classList.remove('flex');
+          clearAcceptedBtn.classList.remove('hidden');
+        });
+        confirmClearYesBtn.addEventListener('click', async () => {
+          await fetch('/api/admin/messages?status=accepted', {
+            method: 'DELETE',
+            headers: {Authorization: `Bearer ${adminToken}`},
+          });
+          acceptedList = [];
+          confirmClearBox.classList.add('hidden');
+          confirmClearBox.classList.remove('flex');
+          clearAcceptedBtn.classList.remove('hidden');
+          renderAdmin();
+        });
+        refreshAdminBtn.addEventListener('click', loadAdminMessages);
+        logoutAdminBtn.addEventListener('click', () => {
+          adminToken = null;
+          showView('parent');
+        });
+      })();
+    </script>
+  </body>
+</html>
