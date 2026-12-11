@@ -355,9 +355,9 @@ app.post('/api/messages', async (req, res) => {
   }
 
   const msgLen = countChars(message);
-  if (msgLen < 1 || msgLen > 30) {
+  if (msgLen < 1 || msgLen > 100) {
     res.status(400).json({
-      error: 'العبارة التثقيفية يجب ألا تتعدى 30 حرفاً ولا تكون فارغة.',
+      error: 'العبارة التثقيفية يجب ألا تتعدى 100 حرف ولا تكون فارغة.',
     });
     return;
   }
