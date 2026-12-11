@@ -88,15 +88,15 @@
       }
     </style>
   </head>
-  <body class="min-h-screen antialiased">
+  <body class="min-h-screen overflow-x-hidden antialiased">
     <!-- Top Header -->
     <header class="no-print sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
-      <div class="mx-auto flex max-w-6xl items-center justify-between gap-6 px-4 py-3.5 sm:px-6">
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-2.5 sm:gap-6 sm:px-6 sm:py-3.5">
         <!-- Top-Right Admin Button -->
         <button
           id="adminNavBtn"
           type="button"
-          class="inline-flex items-center gap-2 rounded-lg bg-[#0D7377] px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-[#0B6164] whitespace-nowrap shrink-0"
+          class="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-[#0D7377] px-3 py-2 text-xs font-bold text-white transition-colors hover:bg-[#0B6164] whitespace-nowrap shrink-0 sm:px-4 sm:text-sm"
         >
           <span>رسائل تثقيفية</span>
         </button>
@@ -104,25 +104,27 @@
         <a
           id="brandLink"
           href="/"
-          class="font-display text-base font-bold text-slate-900 whitespace-nowrap shrink-0 sm:text-lg"
+          class="min-w-0 truncate font-display text-sm font-bold text-slate-900 sm:text-lg"
         >
-          وطن نحميه بقيمنا · مدرسة الحديبية المتوسطة
+          <span>وطن نحميه بقيمنا</span>
+          <span class="hidden sm:inline"> · مدرسة الحديبية المتوسطة</span>
         </a>
 
         <button
           id="parentNavBtn"
           type="button"
-          class="text-sm font-semibold text-[#0D7377] underline underline-offset-8 transition-colors hover:text-slate-900 whitespace-nowrap shrink-0"
+          class="hidden min-h-[40px] items-center px-1 text-xs font-semibold text-[#0D7377] underline underline-offset-8 transition-colors hover:text-slate-900 whitespace-nowrap shrink-0 sm:inline-flex sm:text-sm"
         >
-          بوابة أولياء الأمور
+          <span class="sm:hidden">الرئيسية</span>
+          <span class="hidden sm:inline">بوابة أولياء الأمور</span>
         </button>
       </div>
     </header>
 
     <!-- Parent View ("وطن نحميه بقيمنا") -->
-    <main id="parentView" class="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 lg:py-12">
-      <div class="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12">
-        <section class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 lg:col-span-5">
+    <main id="parentView" class="mx-auto w-full max-w-5xl px-3 py-5 sm:px-6 sm:py-8 lg:py-12">
+      <div class="grid grid-cols-1 items-stretch gap-5 sm:gap-8 lg:grid-cols-12">
+        <section class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-4 sm:p-8 lg:col-span-5">
           <div>
             <p class="text-xs font-semibold text-[#0D7377]">
               مبادرة اعتزاز · التوجيه الطلابي · مدرسة الحديبية المتوسطة
@@ -155,7 +157,7 @@
           </div>
         </section>
 
-        <section class="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 lg:col-span-7">
+        <section class="rounded-2xl border border-slate-200 bg-white p-4 sm:p-8 lg:col-span-7">
           <form id="parentForm" class="flex h-full flex-col justify-between space-y-6">
             <div>
               <h2 class="font-display text-xl font-bold text-slate-900">
@@ -176,7 +178,7 @@
                     required
                     maxlength="40"
                     placeholder="مثال: عبدالله محمد الغامدي"
-                    class="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#0D7377] focus:ring-2 focus:ring-[#0D7377]/20 focus:outline-none"
+                    class="min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-base text-slate-900 placeholder:text-slate-400 focus:border-[#0D7377] focus:ring-2 focus:ring-[#0D7377]/20 focus:outline-none sm:text-sm"
                   />
                 </div>
 
@@ -245,94 +247,94 @@
     </main>
 
     <!-- Admin Dashboard View -->
-    <main id="adminView" class="hidden mx-auto w-full max-w-6xl px-4 py-8 sm:px-6">
-      <div class="no-print mb-8 space-y-6">
-        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-6">
+    <main id="adminView" class="hidden mx-auto w-full max-w-6xl px-3 py-5 sm:px-6 sm:py-8">
+      <div class="no-print mb-6 space-y-5 sm:mb-8 sm:space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4 sm:gap-4 sm:pb-6">
           <div>
             <p class="text-xs font-semibold text-[#0D7377]">
               مبادرة وطن نحميه بقيمنا · التوجيه الطلابي · مدرسة الحديبية المتوسطة
             </p>
-            <h1 class="mt-1 font-display text-2xl font-bold text-slate-900">
+            <h1 class="mt-1 font-display text-xl font-bold text-slate-900 sm:text-2xl">
               إدارة الرسائل التثقيفية والطباعة
             </h1>
           </div>
-          <div class="flex items-center gap-2.5">
+          <div class="flex w-full items-center gap-2 sm:w-auto sm:gap-2.5">
             <button
               id="refreshAdminBtn"
               type="button"
-              class="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+              class="min-h-[40px] flex-1 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 sm:flex-none"
             >
               تحديث
             </button>
             <button
               id="logoutAdminBtn"
               type="button"
-              class="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+              class="min-h-[40px] flex-1 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 sm:flex-none"
             >
               قفل الإدارة
             </button>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <div class="rounded-xl border border-slate-200 bg-white p-4">
-            <p class="text-xs font-medium text-slate-500">طلبات بانتظار المراجعة</p>
-            <p id="pendingCount" class="font-mono-num mt-1.5 text-2xl font-bold text-slate-900">0</p>
+        <div class="grid grid-cols-3 gap-2.5 sm:gap-4">
+          <div class="rounded-xl border border-slate-200 bg-white p-3 sm:p-4">
+            <p class="text-[11px] font-medium text-slate-500 sm:text-xs">بانتظار المراجعة</p>
+            <p id="pendingCount" class="font-mono-num mt-1 text-xl font-bold text-slate-900 sm:mt-1.5 sm:text-2xl">0</p>
           </div>
-          <div class="rounded-xl border border-slate-200 bg-white p-4">
-            <p class="text-xs font-medium text-slate-500">الرسائل المقبولة في الأوراق</p>
-            <p id="acceptedCount" class="font-mono-num mt-1.5 text-2xl font-bold text-[#0D7377]">0</p>
+          <div class="rounded-xl border border-slate-200 bg-white p-3 sm:p-4">
+            <p class="text-[11px] font-medium text-slate-500 sm:text-xs">المقبولة</p>
+            <p id="acceptedCount" class="font-mono-num mt-1 text-xl font-bold text-[#0D7377] sm:mt-1.5 sm:text-2xl">0</p>
           </div>
-          <div class="rounded-xl border border-slate-200 bg-white p-4">
-            <p class="text-xs font-medium text-slate-500">عدد أوراق PDF (كل 25 رسالة ورقة)</p>
-            <p id="pagesCount" class="font-mono-num mt-1.5 text-2xl font-bold text-slate-900">0</p>
+          <div class="rounded-xl border border-slate-200 bg-white p-3 sm:p-4">
+            <p class="text-[11px] font-medium text-slate-500 sm:text-xs">أوراق PDF</p>
+            <p id="pagesCount" class="font-mono-num mt-1 text-xl font-bold text-slate-900 sm:mt-1.5 sm:text-2xl">0</p>
           </div>
         </div>
 
-        <div class="flex flex-wrap items-center justify-between gap-4">
-          <div class="flex items-center gap-1 rounded-lg bg-slate-100 p-1">
+        <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-4">
+          <div class="flex w-full items-center gap-1 rounded-lg bg-slate-100 p-1 sm:w-auto">
             <button
               id="tabRequestsBtn"
               type="button"
-              class="rounded-md bg-white px-4 py-2 text-sm font-semibold text-slate-900 shadow-sm"
+              class="min-h-[40px] flex-1 rounded-md bg-white px-3 py-2 text-xs font-semibold text-slate-900 shadow-sm sm:flex-none sm:px-4 sm:text-sm"
             >
               طلبات الرسائل
             </button>
             <button
               id="tabPdfBtn"
               type="button"
-              class="rounded-md px-4 py-2 text-sm font-semibold text-slate-600 hover:text-slate-900"
+              class="min-h-[40px] flex-1 rounded-md px-3 py-2 text-xs font-semibold text-slate-600 hover:text-slate-900 sm:flex-none sm:px-4 sm:text-sm"
             >
               ورقة PDF والأشكال
             </button>
           </div>
 
-          <div id="pdfActionsBar" class="hidden flex-wrap items-center gap-2.5">
+          <div id="pdfActionsBar" class="hidden w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap sm:items-center sm:gap-2.5">
             <button
               id="downloadPdfBtn"
               type="button"
-              class="rounded-lg bg-[#0D7377] px-4 py-2 text-sm font-bold text-white hover:bg-[#0B6164] disabled:opacity-60"
+              class="col-span-2 min-h-[42px] rounded-lg bg-[#0D7377] px-4 py-2 text-sm font-bold text-white hover:bg-[#0B6164] disabled:opacity-60 sm:col-span-1"
             >
               تحميل PDF الكل
             </button>
             <button
               id="printAllBtn"
               type="button"
-              class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50"
+              class="min-h-[42px] rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-50 sm:px-4 sm:text-sm"
             >
               طباعة الكل
             </button>
             <button
               id="clearAcceptedBtn"
               type="button"
-              class="rounded-lg border border-red-200 bg-white px-3 py-2 text-xs font-semibold text-red-600 hover:bg-red-50"
+              class="min-h-[42px] rounded-lg border border-red-200 bg-white px-3 py-2 text-xs font-semibold text-red-600 hover:bg-red-50"
             >
               مسح المقبول
             </button>
-            <div id="confirmClearBox" class="hidden items-center gap-1.5 rounded-lg border border-red-200 bg-red-50 px-2.5 py-1.5">
-              <span class="text-xs font-semibold text-red-700">تأكيد المسح؟</span>
-              <button id="confirmClearYesBtn" type="button" class="rounded bg-red-600 px-2 py-0.5 text-xs font-bold text-white">نعم</button>
-              <button id="confirmClearNoBtn" type="button" class="rounded bg-white px-2 py-0.5 text-xs font-semibold text-slate-700">إلغاء</button>
+            <div id="confirmClearBox" class="hidden min-h-[42px] items-center justify-center gap-1.5 rounded-lg border border-red-200 bg-red-50 px-2.5 py-1.5">
+              <span class="text-xs font-semibold text-red-700">تأكيد؟</span>
+              <button id="confirmClearYesBtn" type="button" class="rounded bg-red-600 px-2 py-1 text-xs font-bold text-white">نعم</button>
+              <button id="confirmClearNoBtn" type="button" class="rounded bg-white px-2 py-1 text-xs font-semibold text-slate-700">إلغاء</button>
             </div>
           </div>
         </div>
@@ -607,25 +609,27 @@
             parentView.classList.add('hidden');
             adminView.classList.remove('hidden');
             adminNavBtn.classList.replace('bg-[#0D7377]', 'bg-[#1E3A5F]');
-            parentNavBtn.classList.remove('text-[#0D7377]', 'underline');
+            parentNavBtn.classList.remove('hidden', 'text-[#0D7377]', 'underline');
+            parentNavBtn.classList.add('inline-flex', 'text-slate-600');
           } else {
             adminView.classList.add('hidden');
             parentView.classList.remove('hidden');
             adminNavBtn.classList.replace('bg-[#1E3A5F]', 'bg-[#0D7377]');
-            parentNavBtn.classList.add('text-[#0D7377]', 'underline');
+            parentNavBtn.classList.remove('inline-flex', 'text-slate-600');
+            parentNavBtn.classList.add('hidden', 'sm:inline-flex', 'text-[#0D7377]', 'underline');
           }
         }
 
         function setTab(tab) {
           currentTab = tab;
           if (tab === 'requests') {
-            tabRequestsBtn.className = 'rounded-md bg-white px-4 py-2 text-sm font-semibold text-slate-900 shadow-sm';
-            tabPdfBtn.className = 'rounded-md px-4 py-2 text-sm font-semibold text-slate-600 hover:text-slate-900';
+            tabRequestsBtn.className = 'min-h-[40px] flex-1 rounded-md bg-white px-3 py-2 text-xs font-semibold text-slate-900 shadow-sm sm:flex-none sm:px-4 sm:text-sm';
+            tabPdfBtn.className = 'min-h-[40px] flex-1 rounded-md px-3 py-2 text-xs font-semibold text-slate-600 hover:text-slate-900 sm:flex-none sm:px-4 sm:text-sm';
             requestsPanel.classList.remove('hidden');
             pdfPanel.classList.add('hidden');
           } else {
-            tabPdfBtn.className = 'rounded-md bg-white px-4 py-2 text-sm font-semibold text-slate-900 shadow-sm';
-            tabRequestsBtn.className = 'rounded-md px-4 py-2 text-sm font-semibold text-slate-600 hover:text-slate-900';
+            tabPdfBtn.className = 'min-h-[40px] flex-1 rounded-md bg-white px-3 py-2 text-xs font-semibold text-slate-900 shadow-sm sm:flex-none sm:px-4 sm:text-sm';
+            tabRequestsBtn.className = 'min-h-[40px] flex-1 rounded-md px-3 py-2 text-xs font-semibold text-slate-600 hover:text-slate-900 sm:flex-none sm:px-4 sm:text-sm';
             requestsPanel.classList.add('hidden');
             pdfPanel.classList.remove('hidden');
           }
@@ -810,11 +814,11 @@
 
           if (acceptedList.length > 0) {
             pdfActionsBar.classList.remove('hidden');
-            pdfActionsBar.classList.add('flex');
+            pdfActionsBar.classList.add('grid', 'sm:flex');
             downloadPdfBtn.textContent = `تحميل PDF الكل (${pages.length} ${pages.length === 1 ? 'ورقة' : 'أوراق'})`;
           } else {
             pdfActionsBar.classList.add('hidden');
-            pdfActionsBar.classList.remove('flex');
+            pdfActionsBar.classList.remove('grid', 'sm:flex');
           }
 
           renderRequestsPanel();
@@ -931,10 +935,10 @@
             titleWrap.className = 'pointer-events-none absolute inset-x-0 flex flex-col items-center justify-center';
             titleWrap.style.top = '11.4%';
             const sheetHeading = document.createElement('h2');
-            sheetHeading.className = 'font-display text-xl font-extrabold tracking-wide text-[#1E3A5F] sm:text-2xl';
+            sheetHeading.className = 'font-display text-[11px] font-extrabold tracking-wide text-[#1E3A5F] sm:text-lg md:text-2xl print:text-2xl';
             sheetHeading.textContent = 'وطن نحميه بقيمنا';
             const titleAccent = document.createElement('div');
-            titleAccent.className = 'mt-1 h-0.5 w-32 rounded-full bg-[#0D7377]/70';
+            titleAccent.className = 'mt-0.5 h-px w-14 rounded-full bg-[#0D7377]/70 sm:mt-1 sm:h-0.5 sm:w-32 print:mt-1 print:h-0.5 print:w-32';
             titleWrap.append(sheetHeading, titleAccent);
             sheet.appendChild(titleWrap);
 
